@@ -33,7 +33,9 @@ func hide_tooltip() -> void:
 	is_visible_now = false
 	if tween:
 		tween.kill()
-
+	# 通过is_visible_now用来标识卡牌的说明是否可见
+	# 并且这里设置一个动画消失的事件缓冲计时器，
+	# 以防止在卡牌间快速移动时，上一个说明动画还未结束时就播放显示新的说明
 	get_tree().create_timer(fade_seconds, false).timeout.connect(hide_animation)
 
 

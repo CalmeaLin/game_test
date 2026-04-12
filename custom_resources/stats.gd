@@ -1,3 +1,4 @@
+# 这个Stats类，将作为基础的角色类，用于创建人物，角色和处理伤害计算等
 class_name Stats
 extends Resource
 

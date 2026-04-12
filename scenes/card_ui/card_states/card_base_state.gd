@@ -2,11 +2,12 @@ extends CardState
 
 var mouse_over_card := false
 
-
 func enter() -> void:
 	if not card_ui.is_node_ready():
 		await card_ui.ready
-
+	
+	# 用于解决，如果卡片在进入瞄准状态的动画过程中，变为基础状态
+	# 该动画会继续，从而导致卡牌移动到了中心，而不是手中。
 	if card_ui.tween and card_ui.tween.is_running():
 		card_ui.tween.kill()
 

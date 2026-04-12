@@ -1,9 +1,10 @@
 extends CardState
 
-const DRAG_MINIMUM_THRESHOLD := 0.05
+# === 这里解决点击卡牌时，可能会出现的立即释放卡牌的问题===
+const DRAG_MINIMUM_THRESHOLD := 0.1
 
 var minimum_drag_time_elapsed := false
-
+# === 这里解决点击卡牌时，可能会出现的立即释放卡牌的问题===
 
 func enter() -> void:
 	var ui_layer := get_tree().get_first_node_in_group("ui_layer")
@@ -12,16 +13,16 @@ func enter() -> void:
 	
 	card_ui.card_visuals.panel.set("theme_override_styles/panel", card_ui.DRAG_STYLEBOX)
 	Events.card_drag_started.emit(card_ui)
-	
+	# === 这里解决点击卡牌时，可能会出现的立即释放卡牌的问题===
 	minimum_drag_time_elapsed = false
 	var threshold_timer := get_tree().create_timer(DRAG_MINIMUM_THRESHOLD, false)
 	threshold_timer.timeout.connect(func(): minimum_drag_time_elapsed = true)
-
+	# === 这里解决点击卡牌时，可能会出现的立即释放卡牌的问题===
 
 func exit() -> void:
 	Events.card_drag_ended.emit(card_ui)
 
-
+# 接收鼠标操作
 func on_input(event: InputEvent) -> void:
 	var single_targeted := card_ui.card.is_single_targeted()
 	var mouse_motion := event is InputEventMouseMotion

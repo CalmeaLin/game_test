@@ -8,7 +8,7 @@ const DRAG_STYLEBOX := preload("res://scenes/card_ui/card_drag_stylebox.tres")
 const HOVER_STYLEBOX := preload("res://scenes/card_ui/card_hover_stylebox.tres")
 
 @export var player_modifiers: ModifierHandler
-@export var card: Card : set = _set_card
+@export var card: Card : set = _set_card #这里卡牌有card.gd这个属性，这样才能为其分配卡牌类型
 @export var char_stats: CharacterStats : set = _set_char_stats
 
 @onready var card_visuals: CardVisuals = $CardVisuals
@@ -16,6 +16,7 @@ const HOVER_STYLEBOX := preload("res://scenes/card_ui/card_hover_stylebox.tres")
 @onready var card_state_machine: CardStateMachine = $CardStateMachine
 @onready var targets: Array[Node] = []
 
+# original_index用来确保卡牌取消时，卡牌会回到手牌的原来位置
 var original_index := 0
 var parent: Control
 var tween: Tween
@@ -36,7 +37,9 @@ func _input(event: InputEvent) -> void:
 
 
 func animate_to_position(new_position: Vector2, duration: float) -> void:
+	# 设置动画的曲线
 	tween = create_tween().set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_OUT)
+	# 设置动画的启示位置和目标位置
 	tween.tween_property(self, "global_position", new_position, duration)
 
 

@@ -1,8 +1,11 @@
 class_name Card
 extends Resource
 
+const SIZE := Vector2(25, 30)
+
 enum Type {ATTACK, SKILL, POWER}
 enum Rarity {COMMON, UNCOMMON, RARE}
+# ally 同伴
 enum Target {SELF, SINGLE_ENEMY, ALL_ENEMIES, EVERYONE}
 
 const RARITY_COLORS := {

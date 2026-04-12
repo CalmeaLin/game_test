@@ -1,5 +1,6 @@
 extends Node2D
 
+# 卡片位置和鼠标位置间采样以创建弧线的点数
 const ARC_POINTS := 8
 
 @onready var area_2d: Area2D = $Area2D
@@ -10,6 +11,7 @@ var targeting := false
 
 
 func _ready() -> void:
+	# 这里来接收对应的事件信号，并触发对应的函数进行处理
 	Events.card_aim_started.connect(_on_card_aim_started)
 	Events.card_aim_ended.connect(_on_card_aim_ended)
 
